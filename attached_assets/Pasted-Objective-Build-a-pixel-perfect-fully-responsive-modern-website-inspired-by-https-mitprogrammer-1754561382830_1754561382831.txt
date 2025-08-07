@@ -1,0 +1,237 @@
+Objective:
+Build a pixel-perfect, fully responsive, modern website inspired by https://mitprogrammer.com using Next.js + React + Redux Toolkit + TypeScript. Replicate all pages, components, content, and structure exactly, while enhancing the UI design, modernizing spacing and styling, and using an improved color scheme consistent with the MIT Programmer branding.
+
+🏗️ 1. Pages & Routing
+Create the following pages and routes, structured in the navbar with dropdowns:
+
+/ → Homepage
+
+/about-us
+
+/projects
+
+/team
+
+/features
+
+/work-process
+
+/page-integration
+
+/coming-soon
+
+/privacy-policy
+
+/blog
+
+/contact
+
+💡 2. Homepage Design (Pixel-Perfect)
+Include the following sections in order:
+
+Header (Navigation)
+
+Logo left-aligned
+
+Nav items: Home, About Us, Pages (dropdown), Blog (dropdown), Contact
+
+Dropdowns must open on hover (like MIT Programmer)
+
+Right: Search icon, dark mode icon, and CTA button: “Join For Free Trial”
+
+Top Bar
+
+Email: info@mitprogrammer.com
+
+Location: 128 City Road, London EC1V 2NX
+
+Phone: +92 303 671 0864
+
+Working Hours: Mon–Fri: 10:00am – 09:00pm
+
+Hero Section
+
+Tagline: “Accelerate your APPs with AI”
+
+Subtext: "We craft premium mobile apps with cutting-edge UI and smart AI integrations — built to impress and perform"
+
+2 CTA Buttons: “Explore Now” and “Contact Us”
+
+Statistic bubbles: 99% Genuine repeat customers, 98% Trusted
+
+Right side: Floating mobile UI mockups similar to MIT Programmer (dark-mode styled visuals)
+
+Clients / Trust Section
+
+Service Features
+
+Blocks for: Research Planning, Business Consultancy, Business Promotion
+
+Team Preview
+
+Pricing Plans
+
+Four tiers: Free, Standard ($49/mo), Business ($69/mo), Enterprise ($99/mo)
+
+Features comparison table
+
+Testimonials Carousel
+
+Blog Preview
+
+Cards with preview image, category, title, snippet, and link
+
+Newsletter Signup
+
+Headline: “Join 52,000+ people on our newsletter”
+
+Email input + Join button
+
+Footer
+
+Footer nav links
+
+Newsletter signup
+
+Cookie consent banner: Essential / Analytics / Marketing
+
+Footer text: © 2025 MIT PROGRAMMER LTD. All rights reserved.
+
+🧠 3. Pages in “Pages” Dropdown (Key Detail V0.dev Must Include)
+In the navbar, under “Pages” dropdown, include the following routes:
+
+Projects – grid/masonry portfolio view
+
+Our Team – Bios and images of team members
+
+Features – Overview of service features
+
+Work Process – Step-by-step + feature comparison layout
+
+Page Integration
+
+Coming Soon
+
+Privacy Policy
+
+📄 4. Blogs Section
+List all posts with:
+
+Preview image
+
+Blog category
+
+Title
+
+Snippet text
+
+Link: “View All Articles”
+
+Example blog titles:
+
+“The Rise of AI-Powered Mobile Apps…”
+
+“Why Flutter is the Future…”
+
+“The Role of AI in Modern Mobile App Development…”
+
+🧍‍♂️ 5. Our Team Section
+Each team member:
+
+Photo
+
+Name
+
+Role
+
+Team Members:
+
+Mujahid Hussain — CEO & Business Developer
+
+Muhammad Abbas — Co‑Founder, Team Leader & Senior Flutter Developer
+
+Hadia Zafar — Senior Graphics & UI/UX Designer
+
+Hamza Ashraf — Flutter Developer
+
+📧 6. Contact Page
+Full contact form:
+
+Name
+
+Email
+
+Phone
+
+Subject
+
+Message
+
+Terms acceptance checkbox
+
+Include contact info on the right (email, phone, hours, location)
+
+Add optional WhatsApp/Live Chat links
+
+🎨 7. UI Design / Color Scheme (Must Improve)
+Use the MIT Programmer original color palette but make the UI more modern and polished:
+
+Primary background: Dark teal or navy blue
+
+Accent buttons: Orange or deep yellow
+
+Text: White/grey on dark backgrounds, black/grey on light backgrounds
+
+Typography: Clean, modern sans-serif font (similar to Poppins or Inter)
+
+Spacing & Layout: Use ample white space, modern iconography, and clean alignment
+
+Mockups: Dark-mode styled mobile UI images (like Privexa VPN section)
+
+⚙️ 8. Tech Stack
+Build using:
+
+Next.js
+
+React.js
+
+Redux Toolkit (centralized store)
+
+TypeScript
+
+Use Redux store to manage:
+
+Team profiles
+
+Blog posts
+
+Project portfolio
+
+Pricing plans
+
+Feature comparisons
+
+Testimonials
+
+✅ 9. Legal Section
+Footer must include:
+
+Privacy policy link
+
+Company info:
+
+yaml
+Copy
+Edit
+MIT PROGRAMMER LTD  
+UK-registered company no: 16413770  
+Registered April 28, 2025  
+128 City Road, London EC1V 2NX  
+Directors: Mujahid Hussain, Muhammad Irfan (Pakistani nationals)
+⚠️ Note for v0.dev:
+
+Use https://mitprogrammer.com for full reference
+
+Prioritize UI polish and dropdown structure as per real website
+
+Improve layout, spacing, and responsiveness
