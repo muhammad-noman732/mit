@@ -69,7 +69,7 @@ const blogPosts = [
   {
     id: "3",
     title: "UI/UX Design Trends That Will Dominate 2024",
-    excerpt: "Explore the latest design trends and principles that are shaping the future of digital interfaces.",
+    excerpt: "Explore the latest design trends and principles that are shaping the future of dial interfaces.",
     content: "Full blog content here...",
     author: "Emily Davis",
     date: "2024-07-25",

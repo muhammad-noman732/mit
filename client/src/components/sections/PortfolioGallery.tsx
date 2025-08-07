@@ -3,7 +3,7 @@ import { Card, CardContent } from "../ui/card";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../ui/dialog";
-import { ExternalLink, Github, Play } from "lucide-react";
+import { ExternalLink, hub, Play } from "lucide-react";
 
 interface PortfolioItem {
   id: string;
@@ -14,7 +14,7 @@ interface PortfolioItem {
   tags: string[];
   category: string;
   demoUrl?: string;
-  githubUrl?: string;
+  hubUrl?: string;
   videoUrl?: string;
   screenshots: string[];
   features: string[];
@@ -253,9 +253,9 @@ export function PortfolioGallery() {
                     Live Demo
                   </Button>
                 )}
-                {selectedItem.githubUrl && (
+                {selectedItem.hubUrl && (
                   <Button variant="outline">
-                    <Github className="mr-2" size={16} />
+                    <hub className="mr-2" size={16} />
                     View Code
                   </Button>
                 )}

@@ -29,7 +29,7 @@ export function Footer() {
             </div>
             <p className="text-gray-300 leading-relaxed">
               We transform your business ideas into reality with cutting-edge mobile apps and web solutions. 
-              Your trusted development partner for innovative digital experiences.
+              Your trusted development partner for innovative dial experiences.
             </p>
             <div className="flex space-x-4">
               <div className="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-accent-orange transition-colors cursor-pointer">
@@ -92,7 +92,7 @@ export function Footer() {
               <li className="text-gray-300">Web Development</li>
               <li className="text-gray-300">UI/UX Design</li>
               <li className="text-gray-300">E-commerce Solutions</li>
-              <li className="text-gray-300">Digital Marketing</li>
+              <li className="text-gray-300">Dial Marketing</li>
               <li className="text-gray-300">Technical Consulting</li>
             </ul>
           </div>
