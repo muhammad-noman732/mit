@@ -85,7 +85,16 @@ export class MemStorage implements IStorage {
 
     team.forEach(member => {
       const id = randomUUID();
-      this.teamMembers.set(id, { ...member, id });
+      this.teamMembers.set(id, { 
+        ...member, 
+        id,
+        order: member.order || 0,
+        photo: member.photo || null,
+        linkedin: member.linkedin || null,
+        twitter: member.twitter || null,
+        github: member.github || null,
+        behance: member.behance || null
+      });
     });
 
     // Initialize blog posts
@@ -121,7 +130,13 @@ export class MemStorage implements IStorage {
 
     posts.forEach(post => {
       const id = randomUUID();
-      this.blogPosts.set(id, { ...post, id, createdAt: new Date() });
+      this.blogPosts.set(id, { 
+        ...post, 
+        id, 
+        createdAt: new Date(),
+        image: post.image || null,
+        published: post.published || false
+      });
     });
   }
 
@@ -147,7 +162,9 @@ export class MemStorage implements IStorage {
     const contact: Contact = { 
       ...insertContact, 
       id, 
-      createdAt: new Date() 
+      createdAt: new Date(),
+      phone: insertContact.phone || null,
+      termsAccepted: insertContact.termsAccepted || false
     };
     this.contacts.set(id, contact);
     return contact;

@@ -4,6 +4,9 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ui/theme-provider";
+import { LoadingPage } from "@/components/ui/loading-page";
+import { SEOHead } from "@/components/ui/seo-head";
+import { PerformanceOptimizer } from "@/components/sections/PerformanceOptimizer";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import AboutUs from "@/pages/AboutUs";
@@ -41,8 +44,12 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider defaultTheme="light" storageKey="mit-programmer-theme">
         <TooltipProvider>
-          <Toaster />
-          <Router />
+          <LoadingPage>
+            <SEOHead />
+            <PerformanceOptimizer />
+            <Toaster />
+            <Router />
+          </LoadingPage>
         </TooltipProvider>
       </ThemeProvider>
     </QueryClientProvider>

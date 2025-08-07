@@ -183,7 +183,7 @@ export default function Contact() {
                                 <FormItem>
                                   <FormLabel>Phone Number</FormLabel>
                                   <FormControl>
-                                    <Input placeholder="Enter your phone number" {...field} />
+                                    <Input placeholder="Enter your phone number" {...field} value={field.value || ""} />
                                   </FormControl>
                                   <FormMessage />
                                 </FormItem>

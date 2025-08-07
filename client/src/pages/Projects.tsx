@@ -1,10 +1,19 @@
+import { useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { PortfolioGallery } from "@/components/sections/PortfolioGallery";
+import { CallToAction } from "@/components/sections/CallToAction";
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink, Github } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { ExternalLink, Github, Search, Filter } from "lucide-react";
 
 export default function Projects() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedTech, setSelectedTech] = useState("All");
+
   const projects = [
     {
       title: "AI-Powered E-Commerce App",
@@ -50,6 +59,18 @@ export default function Projects() {
     }
   ];
 
+  const categories = ["All", ...Array.from(new Set(projects.map(p => p.category)))];
+  const technologies = ["All", ...Array.from(new Set(projects.flatMap(p => p.tags)))];
+
+  const filteredProjects = projects.filter(project => {
+    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         project.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = selectedCategory === "All" || project.category === selectedCategory;
+    const matchesTech = selectedTech === "All" || project.tags.includes(selectedTech);
+    
+    return matchesSearch && matchesCategory && matchesTech;
+  });
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -66,11 +87,77 @@ export default function Projects() {
           </div>
         </section>
 
+        {/* Search and Filters */}
+        <section className="py-12 bg-gray-50 dark:bg-gray-800">
+          <div className="container mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
+              {/* Search */}
+              <div className="relative mb-6">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} />
+                <Input
+                  placeholder="Search projects..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+
+              {/* Filters */}
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Category
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {categories.map(category => (
+                      <Button
+                        key={category}
+                        variant={selectedCategory === category ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setSelectedCategory(category)}
+                        className={selectedCategory === category ? "bg-accent-orange hover:bg-orange-600" : ""}
+                      >
+                        {category}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    Technology
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {technologies.slice(0, 6).map(tech => (
+                      <Button
+                        key={tech}
+                        variant={selectedTech === tech ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setSelectedTech(tech)}
+                        className={selectedTech === tech ? "bg-accent-orange hover:bg-orange-600" : ""}
+                      >
+                        {tech}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Results Count */}
+              <div className="mt-6 text-center">
+                <p className="text-gray-600 dark:text-gray-300">
+                  Showing {filteredProjects.length} of {projects.length} projects
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Projects Grid */}
         <section className="py-20 bg-white dark:bg-gray-900">
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {projects.map((project, index) => (
+              {filteredProjects.map((project, index) => (
                 <Card key={index} className="group overflow-hidden hover:shadow-xl transition-all duration-300 hover:transform hover:-translate-y-2">
                   <div className="relative overflow-hidden">
                     <img 
@@ -108,8 +195,40 @@ export default function Projects() {
                 </Card>
               ))}
             </div>
+
+            {filteredProjects.length === 0 && (
+              <div className="text-center py-12">
+                <p className="text-gray-500 dark:text-gray-400 text-lg">
+                  No projects found matching your criteria.
+                </p>
+                <Button 
+                  onClick={() => {
+                    setSearchTerm("");
+                    setSelectedCategory("All");
+                    setSelectedTech("All");
+                  }}
+                  className="mt-4"
+                  variant="outline"
+                >
+                  Clear Filters
+                </Button>
+              </div>
+            )}
           </div>
         </section>
+
+        {/* Enhanced Portfolio Gallery */}
+        <PortfolioGallery />
+
+        {/* Call to Action */}
+        <CallToAction 
+          title="Ready to Start Your Project?"
+          subtitle="Let's discuss your mobile app idea and create something amazing together."
+          primaryButtonText="Get Started"
+          primaryButtonLink="/contact"
+          secondaryButtonText="View Process"
+          secondaryButtonLink="/work-process"
+        />
       </main>
       <Footer />
     </div>
