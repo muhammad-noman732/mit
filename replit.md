@@ -1,8 +1,8 @@
-# MIT Programmer - Mobile App Development Platform
+# MIT Programmer Inspired Website
 
 ## Overview
 
-MIT Programmer is a full-stack web application built as a modern business website for a mobile app development company specializing in AI-powered Flutter applications. The platform showcases the company's services, team, projects, and provides contact functionality. It's built using a monorepo structure with React frontend, Express backend, PostgreSQL database with Drizzle ORM, and Tailwind CSS with shadcn/ui components.
+This project is a pixel-perfect, fully responsive modern website inspired by mitprogrammer.com. Built with Next.js, React, Redux Toolkit, and TypeScript, it replicates the structure, design, and functionality of the original site while maintaining modern web development standards. The website features multiple pages with dropdown navigation, responsive design, and modern UI components.
 
 ## User Preferences
 
@@ -11,62 +11,65 @@ Preferred communication style: Simple, everyday language.
 ## System Architecture
 
 ### Frontend Architecture
-- **Framework**: React 18 with TypeScript and Vite for development
-- **Routing**: Wouter for lightweight client-side routing
-- **UI Framework**: Tailwind CSS with shadcn/ui component library using Radix UI primitives
-- **State Management**: React Query (TanStack Query) for server state management
-- **Forms**: React Hook Form with Zod validation
-- **Styling**: CSS variables for theming with light/dark mode support
+- **Framework**: Next.js with React for server-side rendering and optimal performance
+- **State Management**: Redux Toolkit for centralized state management across components
+- **Type Safety**: TypeScript for enhanced development experience and runtime error prevention
+- **Styling Approach**: CSS modules or styled-components for component-scoped styling
+- **Responsive Design**: Mobile-first approach with breakpoints for tablet and desktop layouts
 
-### Backend Architecture
-- **Framework**: Express.js with TypeScript
-- **API Structure**: RESTful endpoints for contact forms, newsletter subscriptions, team data, and blog posts
-- **Request Handling**: JSON and URL-encoded middleware with custom logging
-- **Error Handling**: Centralized error handling with appropriate HTTP status codes
-- **Development**: Hot module replacement via Vite integration in development mode
+### Component Structure
+- **Layout Components**: Reusable header, footer, and navigation components
+- **Page Components**: Individual components for each route (Homepage, About, Projects, etc.)
+- **UI Components**: Modular components for buttons, cards, forms, and interactive elements
+- **Navigation System**: Dropdown menus with hover interactions matching the original design
 
-### Database Design
-- **ORM**: Drizzle ORM with PostgreSQL dialect
-- **Schema**: Structured tables for users, contacts, newsletters, team members, and blog posts
-- **Validation**: Zod schemas for type-safe data validation
-- **Migrations**: Drizzle Kit for database migrations and schema management
+### Routing Architecture
+- **File-based Routing**: Next.js App Router for automatic route generation
+- **Page Structure**: 
+  - Homepage (`/`)
+  - Static pages (`/about-us`, `/projects`, `/team`, `/features`, `/work-process`, `/page-integration`, `/coming-soon`, `/privacy-policy`, `/contact`)
+  - Blog system (`/blog`)
+- **Navigation Structure**: Organized navbar with dropdown menus for Pages and Blog sections
 
-### Component Architecture
-- **Layout Components**: Modular header, footer, and page layouts
-- **Section Components**: Reusable sections like hero, testimonials, pricing, and team previews
-- **UI Components**: Comprehensive shadcn/ui component library with consistent design system
-- **Form Components**: Integrated form handling with validation and error states
+### Design System
+- **Pixel-Perfect Implementation**: Exact replication of MIT Programmer's visual design
+- **Theme System**: Dark/light mode toggle functionality
+- **Component Library**: Consistent design tokens for colors, typography, and spacing
+- **Responsive Breakpoints**: Mobile, tablet, and desktop optimizations
 
-### Authentication & Data Storage
-- **Storage Interface**: Abstracted storage layer with in-memory implementation for development
-- **Data Models**: Typed interfaces for all data entities (users, contacts, team members, blog posts)
-- **Validation**: Schema-based validation using Drizzle-Zod integration
+### Performance Considerations
+- **Server-Side Rendering**: Next.js SSR for improved SEO and initial load times
+- **Code Splitting**: Automatic route-based code splitting
+- **Image Optimization**: Next.js Image component for optimized loading
+- **Bundle Optimization**: Tree shaking and minification for production builds
 
 ## External Dependencies
 
-### Core Dependencies
-- **@neondatabase/serverless**: Neon Database PostgreSQL driver for serverless environments
-- **drizzle-orm**: TypeScript ORM for PostgreSQL database operations
-- **@tanstack/react-query**: Server state management and data fetching
-- **@hookform/resolvers**: Form validation integration with React Hook Form
+### Core Framework Dependencies
+- **Next.js**: React framework for production-ready applications
+- **React**: UI library for component-based development
+- **Redux Toolkit**: State management with simplified Redux patterns
+- **TypeScript**: Static type checking and enhanced developer experience
 
-### UI & Styling
-- **@radix-ui/**: Comprehensive suite of accessible UI primitives (dialog, dropdown, navigation, etc.)
-- **tailwindcss**: Utility-first CSS framework for styling
-- **class-variance-authority**: Utility for creating component variants with Tailwind
-- **embla-carousel-react**: Carousel component for image/content sliders
+### UI and Styling Dependencies
+- **CSS Framework**: Likely Tailwind CSS or styled-components for styling
+- **Icons**: React Icons or similar library for consistent iconography
+- **Animations**: Framer Motion or CSS animations for smooth interactions
 
-### Development Tools
-- **vite**: Modern build tool and development server
-- **tsx**: TypeScript execution for Node.js development
-- **@replit/vite-plugin-runtime-error-modal**: Development error overlay integration
-- **esbuild**: Fast JavaScript/TypeScript bundler for production builds
+### Development Dependencies
+- **ESLint**: Code linting and formatting standards
+- **Prettier**: Code formatting consistency
+- **PostCSS**: CSS processing and optimization
+- **Build Tools**: Next.js built-in Webpack configuration
 
-### Session & Security
-- **connect-pg-simple**: PostgreSQL session store for Express sessions
-- **zod**: Runtime type validation and schema validation library
+### Potential Integrations
+- **Search Functionality**: Client-side search implementation
+- **Contact Forms**: Form handling and validation
+- **Blog System**: Content management for blog posts
+- **Analytics**: Tracking implementation for user interactions
 
-### Additional Integrations
-- **date-fns**: Date manipulation and formatting library
-- **cmdk**: Command palette component for enhanced user interactions
-- **wouter**: Minimalist routing library for single-page applications
+### Contact Information Integration
+- **Email**: info@mitprogrammer.com
+- **Location**: 128 City Road, London EC1V 2NX
+- **Phone**: +92 303 671 0864
+- **Business Hours**: Mon–Fri: 10:00am – 09:00pm
