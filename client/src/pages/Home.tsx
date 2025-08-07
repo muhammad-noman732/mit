@@ -1,6 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { HeroSection } from "@/components/sections/HeroSection";
+import { NewHeroSection } from "@/components/sections/NewHeroSection";
 import { ClientsTrust } from "@/components/sections/ClientsTrust";
 import { ServiceFeatures } from "@/components/sections/ServiceFeatures";
 import { StatsCounter } from "@/components/sections/StatsCounter";
@@ -22,7 +22,7 @@ export default function Home() {
     <div className="min-h-screen">
       <Header />
       <main>
-        <HeroSection />
+        <NewHeroSection />
         <ClientsTrust />
         <ServiceFeatures />
         <StatsCounter />

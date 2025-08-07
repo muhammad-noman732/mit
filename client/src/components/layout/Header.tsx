@@ -11,20 +11,30 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Code, Search, Moon, Sun, Menu, ChevronDown } from "lucide-react";
+import { Code, Search, Moon, Sun, Menu, ChevronDown, Mail, MapPin, Phone, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TopBar = () => (
-  <div className="bg-primary-900 text-white py-2 text-sm hidden md:block">
+  <div className="bg-gray-50 dark:bg-gray-800 py-2 text-sm hidden md:block">
     <div className="container mx-auto px-4">
       <div className="flex justify-between items-center">
         <div className="flex space-x-6">
-          <span><i className="fas fa-envelope mr-2"></i>info@mitprogrammer.com</span>
-          <span><i className="fas fa-map-marker-alt mr-2"></i>128 City Road, London EC1V 2NX</span>
+          <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300">
+            <Mail size={14} />
+            <span>info@mitprogrammer.com</span>
+          </div>
+          <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300">
+            <MapPin size={14} />
+            <span>128 CITY ROAD LONDON EC1V 2NX</span>
+          </div>
+          <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300">
+            <Phone size={14} />
+            <span>+923036710864</span>
+          </div>
         </div>
-        <div className="flex space-x-6">
-          <span><i className="fas fa-phone mr-2"></i>+92 303 671 0864</span>
-          <span><i className="fas fa-clock mr-2"></i>Mon–Fri: 10:00am – 09:00pm</span>
+        <div className="flex items-center space-x-1 text-gray-600 dark:text-gray-300">
+          <Clock size={14} />
+          <span>Mon-Fri: 10:00am - 09:00pm</span>
         </div>
       </div>
     </div>
@@ -192,6 +202,13 @@ export function Header() {
                 onClick={() => setTheme(theme === "light" ? "dark" : "light")}
               >
                 {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+              </Button>
+              
+              <Button 
+                className="bg-accent-orange hover:bg-orange-600 text-white font-semibold px-6 py-2 hidden lg:flex"
+                asChild
+              >
+                <a href="/contact">Join For Free Trial</a>
               </Button>
               
               <Button className="hidden sm:inline-flex gradient-accent text-white hover:shadow-lg transition-all duration-300">

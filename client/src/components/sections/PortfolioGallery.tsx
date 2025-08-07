@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { ExternalLink, Github, Play, X } from "lucide-react";
 
 interface PortfolioItem {
@@ -33,22 +34,22 @@ const portfolioItems: PortfolioItem[] = [
       "https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
       "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
     ],
-    features: ["AI Recommendations", "Real-time Chat", "Secure Payments", "Order Tracking", "Multi-language Support"]
+    features: ["AI Recommendations", "Secure Payments", "Real-time Chat", "Order Tracking", "Wishlist"]
   },
   {
     id: "2",
-    title: "Smart Healthcare Platform",
-    description: "Healthcare management system with AI diagnostics and patient monitoring.",
-    longDescription: "A comprehensive healthcare platform that connects patients with healthcare providers through advanced telemedicine features, AI-assisted diagnostics, and real-time health monitoring capabilities.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
-    tags: ["Flutter", "Healthcare", "AI", "Real-time"],
-    category: "Healthcare",
+    title: "Smart Fitness Tracker",
+    description: "A comprehensive fitness tracking app with personalized workout plans and AI coaching.",
+    longDescription: "Transform your fitness journey with our smart tracking app that combines wearable technology with AI-powered insights. Features include personalized workout plans, nutrition tracking, progress analytics, and virtual coaching to help you achieve your fitness goals.",
+    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400",
+    tags: ["Flutter", "Health", "AI", "Wearables"],
+    category: "Health",
     screenshots: [
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
-      "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
+      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+      "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600",
+      "https://images.unsplash.com/photo-1434596922112-19c563067271?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=600"
     ],
-    features: ["Telemedicine", "AI Diagnostics", "Appointment Scheduling", "Health Records", "Emergency Services"]
+    features: ["Workout Plans", "Nutrition Tracking", "Progress Analytics", "Social Features", "Wearable Integration"]
   },
   {
     id: "3",
@@ -164,28 +165,25 @@ export function PortfolioGallery() {
         </div>
       </section>
 
-      {/* Modal */}
-      {selectedItem && (
-        <div className="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6">
+      {/* Modal Dialog */}
+      <Dialog open={!!selectedItem} onOpenChange={() => closeModal()}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white">
+            {selectedItem?.title || "Portfolio Details"}
+          </DialogTitle>
+          <DialogDescription className="text-gray-600 dark:text-gray-300">
+            {selectedItem?.description || "View project details and screenshots"}
+          </DialogDescription>
+          
+          {selectedItem && (
+            <div className="mt-6">
               {/* Header */}
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                    {selectedItem.title}
-                  </h2>
                   <Badge className="bg-accent-orange text-white">
                     {selectedItem.category}
                   </Badge>
                 </div>
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={closeModal}
-                >
-                  <X size={20} />
-                </Button>
               </div>
 
               {/* Screenshots */}
@@ -275,9 +273,9 @@ export function PortfolioGallery() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }
